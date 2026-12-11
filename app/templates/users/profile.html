@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <h2>Your profile</h2>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {{ field(form.username) }}
+    {{ field(form.email) }}
+    {{ field(form.bio, rows=3) }}
+    {{ field(form.home_state) }}
+    <button class="submit-btn" type="submit">Save changes</button>
+  </form>
+</section>
+
+<section>
+  <h2>Your opinions</h2>
+  {% if opinions %}
+  <div class="opinions-list">
+    {% for o in opinions %}
+    <div class="opinion-card">
+      <div class="opinion-header">
+        <a class="opinion-author" href="{{ url_for('policy.state', state_code=o.state_code) }}#opinions">{{ o.state_code }}</a>
+        <span class="opinion-topic">{{ o.topic }}</span>
+        <span class="opinion-date">{{ o.created_at.strftime('%b %d, %Y') }}</span>
+      </div>
+      <p class="opinion-text">{{ o.body }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="no-data">You haven't posted any opinions yet. Pick a state on the map to start.</p>
+  {% endif %}
+  <p style="margin-top:1rem"><a href="{{ url_for('articles.saved') }}">{{ saved_count }} saved article{{ '' if saved_count == 1 else 's' }}</a></p>
+</section>
+{% endblock %}

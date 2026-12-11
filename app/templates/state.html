@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}{{ name }}{% endblock %}
+{% block content %}
+<div class="state-header">
+  <a class="back-btn" href="{{ url_for('policy.index') }}">← Back to map</a>
+  <h1>{{ name }}</h1>
+</div>
+
+<section id="news">
+  <h2>Recent coverage</h2>
+  <form method="get" class="filter-bar">
+    {{ filter_form.topic.label }} {{ filter_form.topic() }}
+    {{ filter_form.keyword.label }} {{ filter_form.keyword(placeholder="e.g. Medicaid") }}
+    {{ filter_form.sort.label }} {{ filter_form.sort() }}
+    <button class="submit-btn small" type="submit">Apply</button>
+  </form>
+
+  {% if news_error %}<p class="no-data">{{ news_error }}</p>{% endif %}
+
+  {% if articles %}
+  <div class="articles-grid">
+    {% for a in articles %}
+    <article class="article-card">
+      {% if a.image %}<img class="article-img" src="{{ a.image }}" alt="" loading="lazy" onerror="this.remove()">{% endif %}
+      <div class="article-content">
+        <h3><a href="{{ a.url }}" target="_blank" rel="noopener noreferrer">{{ a.title }}</a></h3>
+        <p class="article-desc">{{ a.description }}</p>
+        <p class="article-date">{{ a.source }}{% if a.published_at %} · {{ a.published_at[:10] }}{% endif %}</p>
+
+        {% if current_user.is_authenticated %}
+        <details class="save-box">
+          <summary>Save with a note</summary>
+          <form method="post" action="{{ url_for('articles.save') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="title" value="{{ a.title }}">
+            <input type="hidden" name="url" value="{{ a.url }}">
+            <input type="hidden" name="source" value="{{ a.source }}">
+            <input type="hidden" name="state_code" value="{{ code }}">
+            <input type="hidden" name="topic" value="{{ topic }}">
+            <textarea name="note" rows="2" maxlength="500" placeholder="Your takeaway"></textarea>
+            <input type="text" name="tags" maxlength="200" placeholder="Tags, comma separated">
+            <button class="submit-btn small" type="submit">Save article</button>
+          </form>
+        </details>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% elif not news_error %}
+    <p class="no-data">No articles found. Try a different topic or keyword.</p>
+  {% endif %}
+</section>
+
+<section id="opinions">
+  <h2>Community opinions{% if topic %} on {{ topic }}{% endif %}</h2>
+
+  {% if current_user.is_authenticated %}
+  <form method="post" action="{{ url_for('policy.add_opinion', state_code=code) }}" class="opinion-form">
+    {{ opinion_form.hidden_tag() }}
+    {{ field(opinion_form.topic) }}
+    {{ field(opinion_form.body, rows=4, maxlength=1000) }}
+    <button class="submit-btn" type="submit">Post opinion</button>
+  </form>
+  {% else %}
+  <p class="no-data"><a href="{{ url_for('users.login', next=request.path) }}">Log in</a> or
+    <a href="{{ url_for('users.register') }}">register</a> to share your opinion.</p>
+  {% endif %}
+
+  {% if db_error %}
+    <p class="no-data">Can't reach the database right now. Make sure MongoDB is running.</p>
+  {% elif opinions %}
+  <div class="opinions-list">
+    {% for o in opinions %}
+    <div class="opinion-card">
+      <div class="opinion-header">
+        <span class="opinion-author">{{ o.author.username }}</span>
+        <span class="opinion-topic">{{ o.topic }}</span>
+        <span class="opinion-date">{{ o.created_at.strftime('%b %d, %Y') }}{% if o.updated_at %} (edited){% endif %}</span>
+      </div>
+      <p class="opinion-text">{{ o.body }}</p>
+      {% if current_user.is_authenticated and o.author.id == current_user.id %}
+      <div class="card-actions">
+        <a href="{{ url_for('policy.edit_opinion', opinion_id=o.id) }}">Edit</a>
+        <form method="post" action="{{ url_for('policy.delete_opinion', opinion_id=o.id) }}">
+          {{ delete_form.hidden_tag() }}
+          <button class="link-danger" type="submit">Delete</button>
+        </form>
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+    <p class="no-data">No opinions yet. Be the first to share one.</p>
+  {% endif %}
+</section>
+{% endblock %}

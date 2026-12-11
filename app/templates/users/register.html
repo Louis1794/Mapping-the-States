@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <h2>Create an account</h2>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {{ field(form.username) }}
+    {{ field(form.email) }}
+    {{ field(form.password) }}
+    {{ field(form.confirm) }}
+    <button class="submit-btn" type="submit">Create account</button>
+  </form>
+  <p class="auth-alt">Already registered? <a href="{{ url_for('users.login') }}">Log in</a></p>
+</section>
+{% endblock %}

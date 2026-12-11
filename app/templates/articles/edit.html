@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Edit saved article{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <a class="back-btn" href="{{ url_for('articles.saved') }}">← Back to saved articles</a>
+  <h2>{{ article.title }}</h2>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {{ field(form.note, rows=4, maxlength=500) }}
+    {{ field(form.tags) }}
+    <button class="submit-btn" type="submit">Save changes</button>
+  </form>
+</section>
+{% endblock %}

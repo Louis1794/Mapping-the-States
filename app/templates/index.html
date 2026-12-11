@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Map{% endblock %}
+{% block content %}
+<div class="hero">
+  <h1>U.S. Policy Map</h1>
+  <p>Pick a state to read current coverage and see what other people think.</p>
+</div>
+
+<div id="map-container">
+  <div id="map"><p class="map-loading">Loading map…</p></div>
+  <div class="tooltip" id="tooltip"></div>
+</div>
+<p class="instructions">Click any state to open its news and community opinions.</p>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+<script>
+  const STATE_URL = "{{ url_for('policy.state', state_code='XX') }}";
+  const STATE_NAMES = {{ states | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/map.js') }}"></script>
+{% endblock %}

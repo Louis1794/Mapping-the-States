@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Edit opinion{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <a class="back-btn" href="{{ url_for('policy.state', state_code=opinion.state_code) }}#opinions">← Back to {{ name }}</a>
+  <h2>Edit your opinion</h2>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {{ field(form.topic) }}
+    {{ field(form.body, rows=5, maxlength=1000) }}
+    <button class="submit-btn" type="submit">Save changes</button>
+  </form>
+</section>
+{% endblock %}

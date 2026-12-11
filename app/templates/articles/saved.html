@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Saved articles{% endblock %}
+{% block content %}
+<section>
+  <h2>Saved articles</h2>
+  {% if all_tags %}
+  <p class="tag-filter">Filter:
+    <a href="{{ url_for('articles.saved') }}" class="tag{% if not active_tag %} active{% endif %}">all</a>
+    {% for t in all_tags %}
+      <a href="{{ url_for('articles.saved', tag=t) }}" class="tag{% if t == active_tag %} active{% endif %}">{{ t }}</a>
+    {% endfor %}
+  </p>
+  {% endif %}
+
+  {% if articles %}
+  <div class="opinions-list">
+    {% for a in articles %}
+    <div class="opinion-card">
+      <div class="opinion-header">
+        <a class="opinion-author" href="{{ a.url }}" target="_blank" rel="noopener noreferrer">{{ a.title }}</a>
+        <span class="opinion-date">{{ a.source }}{% if a.state_code %} · {{ a.state_code }}{% endif %} · saved {{ a.saved_at.strftime('%b %d, %Y') }}</span>
+      </div>
+      {% if a.note %}<p class="opinion-text">{{ a.note }}</p>{% endif %}
+      {% if a.tags %}<p>{% for t in a.tags %}<a class="tag" href="{{ url_for('articles.saved', tag=t) }}">{{ t }}</a> {% endfor %}</p>{% endif %}
+      <div class="card-actions">
+        <a href="{{ url_for('articles.edit', article_id=a.id) }}">Edit note</a>
+        <form method="post" action="{{ url_for('articles.delete', article_id=a.id) }}">
+          {{ delete_form.hidden_tag() }}
+          <button class="link-danger" type="submit">Remove</button>
+        </form>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="no-data">Nothing saved{% if active_tag %} with the tag "{{ active_tag }}"{% endif %}. Open a state and use "Save with a note" on an article.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Not allowed{% endblock %}
+{% block content %}
+<div class="hero"><h1>That's not yours to change</h1><p>You can only edit or delete your own content.</p>
+<p><a href="{{ url_for('policy.index') }}">Back to the map</a></p></div>
+{% endblock %}
