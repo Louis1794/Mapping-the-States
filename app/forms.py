@@ -3,5 +3,4 @@ from wtforms import SubmitField
 
 
 class DeleteForm(FlaskForm):
-    """Empty form: only carries the CSRF token for delete buttons."""
     submit = SubmitField("Delete")

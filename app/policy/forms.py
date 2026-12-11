@@ -14,7 +14,7 @@ class OpinionForm(FlaskForm):
 
 
 class StateFilterForm(FlaskForm):
-    """Submitted with GET, so no CSRF token."""
+    # Submitted with GET, so no CSRF token lol
 
     class Meta:
         csrf = False

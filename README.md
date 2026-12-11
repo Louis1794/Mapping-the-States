@@ -6,11 +6,11 @@
 
 *Blueprints*
 - Flask with the run.py starting the run
-- Vercel to host (Maybe?)
 
 *Forms*
 - Comment submission
 - Review submission
+- Saved news
 
 *Database stuff*
 - MongoDB
@@ -18,6 +18,7 @@
 *APIs*
 - News API Reuters
 - MongoDB
+- NewsAPI (Someone check the bias on this site)
 
 
 Current Structure plan
