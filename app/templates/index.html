@@ -6,9 +6,17 @@
   <p>Pick a state to read current coverage and see what other people think.</p>
 </div>
 
+<!-- Search bar for States -->
+<!-- <div class="toolbar">
+  <div class="jump">
+    <label for="state-jump" class="sr-only">Jump to a state</label>
+    <input id="state-jump" type="search" list="state-list" placeholder="Jump to a state…" autocomplete="off">
+    <datalist id="state-list">
+      {% for code, name in states.items() %}<option value="{{ name }}">{{ code }}</option>{% endfor %}
+    </datalist>
 
-
-
+  </div>
+</div> -->
 
 <div id="map-container">
   <div id="map"><p class="map-loading">Loading map…</p></div>

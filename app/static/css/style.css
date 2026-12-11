@@ -119,6 +119,27 @@ section h2 { font-family: var(--font-heading); font-size: 1.3rem; color: var(--n
 .tag.active, .tag:hover { background: var(--navy); color: var(--white); }
 .tag-filter { margin-bottom: 1.25rem; font-size: 0.9rem; }
 
+/* toolbar */
+.toolbar {
+  display: flex; align-items: center; gap: 1rem 1.5rem; flex-wrap: wrap;
+  background: var(--white); border-radius: 999px; box-shadow: var(--shadow);
+  padding: 0.5rem 0.6rem 0.5rem 0.6rem; margin-bottom: 1rem;
+}
+.jump input {
+  width: 15rem; border: 1.5px solid var(--border); border-radius: 999px;
+  padding: 0.5rem 1rem; font: inherit; font-size: 0.95rem; background: var(--light-bg);
+}
+.jump input:focus { outline: none; border-color: var(--ink); background: var(--white); }
+.pills { display: flex; gap: 0.4rem; flex-wrap: nowrap; overflow-x: auto; padding: 2px; scrollbar-width: thin; }
+.pill {
+  white-space: nowrap; text-decoration: none; font-size: 0.88rem; font-weight: 600;
+  color: var(--text); background: var(--slate); padding: 0.4rem 0.9rem; border-radius: 999px;
+  transition: background-color 0.15s, color 0.15s;
+}
+.pill:hover { background: #cdd7ec; color: var(--ink); }
+.pill.active, .pill.active:hover { background: var(--ink); color: var(--white); }
+
+
 /* ── Flash messages ────────────────────────────────────────────────────── */
 .flash { padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 1rem; font-size: 0.92rem; border: 1px solid var(--border); background: var(--white); }
 .flash-success { background: #f0fff4; border-color: #9ae6b4; color: #22543d; }
@@ -133,4 +154,7 @@ footer { background-color: var(--navy); color: #a0aec0; text-align: center; padd
   .nav-tagline { display: none; }
   .nav-container { flex-wrap: wrap; }
   .state-header h1 { font-size: 1.5rem; }
+  .hero-left h1 { font-size: 1.7rem; }
+  .toolbar { border-radius: 16px; }
+  .jump, .jump input { width: 100%; }
 }
