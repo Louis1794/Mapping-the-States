@@ -10,7 +10,10 @@ STATE_CHOICES = [("", "No home state")] + [(c, n) for c, n in STATES.items()]
 
 class RegistrationForm(FlaskForm):
     username = StringField("Username", validators=[DataRequired(), Length(min=3, max=30)])
-    email = StringField("Email", validators=[DataRequired(), Email()])
+    email = StringField("Email", validators=[DataRequired(), Email(), Email(
+                check_deliverability=True,
+                message="Enter a valid email with an active mail domain.",
+            ),])
     password = PasswordField("Password", validators=[DataRequired(), Length(min=8, message="Use at least 8 characters.")])
     confirm = PasswordField("Confirm password", validators=[DataRequired(), EqualTo("password", message="Passwords must match.")])
     submit = SubmitField("Create account")
