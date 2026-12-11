@@ -22,6 +22,11 @@ class RegistrationForm(FlaskForm):
     def validate_email(self, field):
         if User.objects(email=field.data.lower()).first():
             raise ValidationError("An account with that email already exists.")
+    
+    # def validate_real_email():
+    #     email_verify = field.data.
+    #     if User.objects(email=field.data)
+        
 
 
 class LoginForm(FlaskForm):
